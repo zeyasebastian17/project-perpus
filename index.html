@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="library">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Perpustakaan Digital IKMI</title>
+  <meta name="description" content="Situs contoh Perpustakaan Digital Nusantara untuk tugas praktikum HTML5 mencakup struktur, media, tabel, formulir, dan elemen semantik." />
+  <meta name="author" content="Mahasiswa RPL" />
+  <style>
+    :root {
+      --bg: #0f172a; /* slate-900 */
+      --card: #111827; /* gray-900 */
+      --muted: #94a3b8; /* slate-400 */
+      --text: #e5e7eb; /* gray-200 */
+      --accent: #22d3ee; /* cyan-400 */
+      --accent-2: #a78bfa; /* violet-400 */
+      --ring: rgba(34, 211, 238, 0.35);
+      --border: #1f2937; /* gray-800 */
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: linear-gradient(180deg, #0b1020, #0f172a); color: var(--text); font: 16px/1.6 system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Helvetica Neue", Arial; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1080px; margin: auto; padding: 24px; }
+    header[role="banner"] { position: sticky; top: 0; backdrop-filter: blur(8px); background: rgba(15, 23, 42, 0.75); border-bottom: 1px solid var(--border); z-index: 10; }
+    nav[role="navigation"] { display: flex; gap: 12px; align-items: center; justify-content: space-between; padding: 12px 24px; }
+    .brand { font-weight: 800; letter-spacing: 0.5px; }
+    .brand span { color: var(--accent-2); }
+    .menu { display: flex; gap: 16px; flex-wrap: wrap; }
+    .tagline { color: var(--muted); font-size: 0.9rem; }
+    main { display: grid; grid-template-columns: 1fr; gap: 24px; }
+    section, article, aside { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 20px; box-shadow: 0 10px 24px rgba(0,0,0,.25); }
+    h1, h2, h3 { line-height: 1.2; margin: 0 0 8px; }
+    h1 { font-size: 2rem; }
+    h2 { font-size: 1.4rem; color: #c7d2fe; }
+    p.lead { color: #cbd5e1; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+    .muted { color: var(--muted); }
+    .chip { display: inline-block; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border); font-size: 12px; }
+    table { width: 100%; border-collapse: collapse; overflow: hidden; border-radius: 12px; }
+    thead { background: rgba(167, 139, 250, 0.1); }
+    th, td { padding: 12px; border-bottom: 1px solid var(--border); text-align: left; }
+    tfoot td { font-weight: 600; }
+    caption { caption-side: top; margin-bottom: 10px; font-weight: 700; color: var(--accent); }
+    figure { margin: 0; }
+    figcaption { font-size: 0.9rem; color: var(--muted); margin-top: 6px; }
+    .media { display: grid; gap: 16px; }
+    .card { border: 1px dashed var(--border); border-radius: 14px; padding: 12px; }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+    label { display: block; font-weight: 600; margin-bottom: 6px; }
+    input, select, textarea { width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border); background: #0b1222; color: var(--text); outline: none; }
+    input:focus, select:focus, textarea:focus { box-shadow: 0 0 0 4px var(--ring); border-color: var(--accent); }
+    .btns { display: flex; gap: 12px; }
+    button, input[type="submit"], input[type="reset"] { padding: 10px 16px; border-radius: 12px; border: 1px solid var(--border); background: linear-gradient(180deg, #22d3ee, #06b6d4); color: #062038; font-weight: 800; cursor: pointer; }
+    input[type="reset"] { background: linear-gradient(180deg, #94a3b8, #64748b); color: #0b1020; }
+    code { background: #0b1222; border: 1px solid var(--border); padding: 2px 6px; border-radius: 6px; }
+    pre { background: #0b1222; border: 1px solid var(--border); padding: 12px; border-radius: 12px; overflow: auto; }
+    .aside-note { border-left: 4px solid var(--accent); padding-left: 12px; }
+    footer { margin-top: 40px; padding: 24px; text-align: center; color: var(--muted); }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+  </style>
+</head>
+<body id="top">
+  <!-- 1. Struktur Dasar dengan elemen semantik dan ARIA -->
+  <header role="banner" aria-label="Header Perpustakaan Digital">
+    <nav role="navigation" aria-label="Navigasi utama" class="container">
+      <div class="brand" title="Perpustakaan Digital Nusantara" aria-label="Nama situs">
+        Perpus<span>IKMI</span>
+      </div>
+      <div class="menu" aria-label="Menu">
+        <a href="#beranda" class="chip" title="Ke Beranda">Beranda</a>
+        <a href="#katalog" class="chip" title="Lihat Katalog">Katalog</a>
+        <a href="#artikel" class="chip" title="Baca Artikel">Artikel</a>
+
+      </div>
+    </nav>
+  </header>
+
+  <main class="container" aria-live="polite">
+    <!-- 2. Heading & Paragraf -->
+    <section id="beranda" aria-labelledby="judul-utama" data-section="beranda">
+      <h1 id="judul-utama">Selamat Datang di <u>Perpustakaan Digital IKMI</u></h1>
+      <p class="lead">Menyediakan akses <strong>cepat</strong> dan <em>mudah</em> ke koleksi buku, jurnal, dan multimedia. Dibangun untuk tugas praktikum HTML5, diperbarui pada <time datetime="2025-09-02" title="Tanggal hari ini">2 September 2025</time>.</p>
+      <p>Contoh rumus: Karbon dioksida ditulis sebagai CO<sub>2</sub>, dan notasi pangkat sebagai x<sup>2</sup> + y<sup>3</sup>.</p>
+      <p class="tagline">Tekan <kbd>Ctrl</kbd> + <kbd>F</kbd> untuk <kbd>mencari</kbd> judul buku favorit Anda.</p>
+      <hr />
+      <address title="Alamat perpustakaan" aria-label="Alamat perpustakaan">
+        Jl. Perjuangan No.10B<br /> 
+        Karyamulya, Kesambi, Kota Cirebon, Jawa Barat<br />
+        45131, Indonesia
+      </address>
+    </section>
+
+    <!-- 5. Penekanan & Kutipan -->
+    <section aria-labelledby="kutipan" data-section="quote">
+      <h2 id="kutipan">Kutipan</h2>
+      <blockquote cite="https://id.wikipedia.org/wiki/Perpustakaan" title="Kutipan panjang">
+        "Perpustakaan adalah institusi pengelola koleksi karya tulis, karya cetak, dan/atau karya rekam secara profesional dengan sistem yang baku guna memenuhi kebutuhan pendidikan, penelitian, pelestarian, informasi, dan rekreasi para pemustaka."
+      </blockquote>
+      <p>Seperti kata pakar, <q cite="https://id.wikipedia.org/wiki/Buku">buku adalah jendela dunia</q>.</p>
+    </section>
+
+    <!-- 6. Extra Tags semantik & inline -->
+    <section class="grid-2" aria-label="Seksi semantik" data-section="semantic">
+      <article id="artikel" aria-labelledby="judul-artikel" data-category="tips">
+        <h2 id="judul-artikel">Tips Membaca Efektif</h2>
+        <p>Gunakan <abbr title="Kecerdasan Buatan" lang="en">AI</abbr> untuk rekomendasi, simpan catatan dengan <code>&lt;mark&gt;</code> untuk menyorot bagian penting.</p>
+        <pre aria-label="Contoh kode HTML"><code>&lt;section id="catatan"&gt;
+  Catatan penting: &lt;mark&gt;ringkas&lt;/mark&gt; dan &lt;em&gt;jelas&lt;/em&gt;.
+&lt;/section&gt;</code></pre>
+        <p class="muted">Diterbitkan: <time datetime="2025-08-15">15 Agustus 2025</time></p>
+      </article>
+      <aside class="aside-note" aria-label="Catatan samping" role="complementary">
+        <h3 class="sr-only">Catatan</h3>
+        <p><em>Catatan:</em> Mode malam aktif. Anda dapat menandai buku dengan tombol <kbd>M</kbd>.</p>
+      </aside>
+    </section>
+
+    <!-- 10. Tabel Katalog Buku -->
+    <section id="katalog" aria-labelledby="judul-katalog" data-section="catalog">
+      <h2 id="judul-katalog">Katalog Buku</h2>
+      <div class="card">
+        <table aria-describedby="desk-katalog">
+          <caption>Daftar Buku Populer</caption>
+          <thead>
+            <tr>
+              <th scope="col">Judul</th>
+              <th scope="col">Penulis</th>
+              <th scope="col">Tahun</th>
+              <th scope="col">Kategori</th>
+            </tr>
+          </thead>
+          <tbody id="tabel-buku">
+            <tr>
+              <td title="Edukasi">Pemrograman Web Modern</td>
+              <td>R. Santoso</td>
+              <td>2024</td>
+              <td data-tag="web">Teknologi</td>
+            </tr>
+            <tr>
+              <td>Jaringan Komputer Dasar</td>
+              <td>N. Pratama</td>
+              <td>2023</td>
+              <td data-tag="network">Teknologi</td>
+            </tr>
+            <tr>
+              <td>Algoritma & Struktur Data</td>
+              <td>A. Wijaya</td>
+              <td>2022</td>
+              <td data-tag="cs">Ilmu Komputer</td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr>
+              <td colspan="4">Total judul: 3</td>
+            </tr>
+          </tfoot>
+        </table>
+        <p id="desk-katalog" class="muted">Gunakan tautan di bawah untuk menuju bagian formulir peminjaman.</p>
+        <p><a href="#form" title="Lompat ke formulir" aria-label="Lompat ke formulir peminjaman">Ke Form Peminjaman ⤵</a></p>
+      </div>
+    </section>
+
+    <!-- 12. Gambar dengan figure/figcaption -->
+    <section aria-labelledby="judul-gambar" data-section="image">
+      <h2 id="judul-gambar">Galeri</h2>
+      <figure>
+        <img src="assets/images/perpustakaan.jpg" alt="Rak buku perpustakaan modern" width="100%" />
+        <figcaption>Interior perpustakaan digital (ilustrasi). Sumber: dokumentasi kampus.</figcaption>
+      </figure>
+    </section>
+
+    <!-- 13. Video (lokal & embed) -->
+    <section class="media" aria-labelledby="judul-video" data-section="video">
+      <h2 id="judul-video">Video Pengenalan</h2>
+      <div class="card" aria-label="Video YouTube tersemat">
+       <iframe width="100%" height="500" src="https://www.youtube.com/embed/ZNSA0NrDeb4?si=m_baXnBdE3ybo2b4" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+    </section>
+
+    <!-- 14. Audio -->
+    <section aria-labelledby="judul-audio" data-section="audio">
+      <h2 id="judul-audio">Audio Latar</h2>
+      <audio controls aria-label="Musik bebas hak cipta">
+        <source src="assets/audio/perkenalan.mp3" type="audio/mpeg" />
+        Browser Anda tidak mendukung audio HTML5.
+      </audio>
+    </section>
+
+    <!-- 11. Form lengkap -->
+    <section id="form" aria-labelledby="judul-form" data-section="form">
+      <h2 id="judul-form">Form Peminjaman</h2>
+      <form aria-describedby="bantuan-form" aria-labelledby="judul-form">
+        <p id="bantuan-form" class="muted">Isi data berikut dengan benar. Bidang bertanda * wajib diisi.</p>
+        <div class="form-grid">
+          <div>
+            <label for="nama">Nama Lengkap *</label>
+            <input id="nama" name="nama" type="text" placeholder="Nama Anda" required aria-required="true" />
+          </div>
+          <div>
+            <label for="email">Email *</label>
+            <input id="email" name="email" type="email" placeholder="nama@contoh.com" required aria-required="true" />
+          </div>
+          <div>
+            <label for="judul">Judul Buku</label>
+            <input id="judul" name="judul" type="text" list="judul-list" placeholder="Cari judul..." />
+            <datalist id="judul-list">
+              <option value="Pemrograman Web Modern"></option>
+              <option value="Jaringan Komputer Dasar"></option>
+              <option value="Algoritma & Struktur Data"></option>
+            </datalist>
+          </div>
+          <div>
+            <label for="kategori">Kategori</label>
+            <select id="kategori" name="kategori" title="Pilih kategori buku">
+              <option>Teknologi</option>
+              <option>Ilmu Komputer</option>
+              <option>Sejarah</option>
+              <option>Sastra</option>
+            </select>
+          </div>
+          <div>
+            <label>Jenis Keanggotaan</label>
+            <div>
+              <label><input type="radio" name="member" value="mahasiswa" checked /> Mahasiswa</label>
+              <label><input type="radio" name="member" value="dosen" /> Dosen</label>
+              <label><input type="radio" name="member" value="umum" /> Umum</label>
+            </div>
+          </div>
+          <div>
+            <label>Fitur Tambahan</label>
+            <div>
+              <label><input type="checkbox" name="fitur" value="pengingat" /> Pengingat jatuh tempo</label>
+              <label><input type="checkbox" name="fitur" value="newsletter" /> Newsletter</label>
+            </div>
+          </div>
+          <div>
+            <label for="tanggal">Tanggal Pinjam</label>
+            <input id="tanggal" name="tanggal" type="date" />
+          </div>
+          <div>
+            <label for="lampiran">Unggah Kartu Anggota (jpg/png/pdf)</label>
+            <input id="lampiran" name="lampiran" type="file" accept=".jpg,.jpeg,.png,.pdf" />
+          </div>
+          <div style="grid-column: 1 / -1;">
+            <label for="catatan">Catatan</label>
+            <textarea id="catatan" name="catatan" rows="4" placeholder="Tulis kebutuhan khusus..." aria-label="Catatan peminjaman"></textarea>
+          </div>
+        </div>
+        <div class="btns" style="margin-top:12px;">
+          <input type="submit" value="Kirim" aria-label="Kirim formulir" />
+          <input type="reset" value="Reset" aria-label="Reset formulir" />
+        </div>
+      </form>
+    </section>
+
+    <!-- 8. Link & Multipage (anchor internal + eksternal) -->
+    <section aria-labelledby="tautan" data-section="links">
+      <h2 id="tautan">Tautan</h2>
+      <ul>
+        <li><a href="#top" title="Kembali ke atas">Kembali ke atas</a></li>
+        <li><a href="https://id.wikipedia.org/wiki/Perpustakaan" target="_blank" rel="noopener" title="Wikipedia Perpustakaan">Baca tentang perpustakaan di Wikipedia</a></li>
+        <li><a href="about.html" title="Halaman kedua (opsional)">Halaman Tentang (opsional)</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer role="contentinfo" aria-label="Informasi situs">
+    © <time datetime="2025">2025</time> Perpustakaan Digital IKMI  -  Sabilasalma Azzahra.
+  </footer>
+</body>
+</html>
